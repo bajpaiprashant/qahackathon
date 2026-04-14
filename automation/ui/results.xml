@@ -1,0 +1,1874 @@
+<testsuites id="" name="" tests="47" failures="25" skipped="1" errors="14" time="451.05536800000004">
+<testsuite name="auth.spec.ts" timestamp="2026-04-14T17:13:59.076Z" hostname="chromium" tests="3" failures="0" skipped="0" time="8.386" errors="0">
+<testcase name="Authentication Flows › TC-001: Successful login with valid credentials" classname="auth.spec.ts" time="2.205">
+</testcase>
+<testcase name="Authentication Flows › TC-002: Login page UI title and layout" classname="auth.spec.ts" time="0.741">
+</testcase>
+<testcase name="Authentication Flows › TC-003: Login with invalid credentials rejected gracefully" classname="auth.spec.ts" time="5.44">
+</testcase>
+</testsuite>
+<testsuite name="part_creation.spec.ts" timestamp="2026-04-14T17:13:59.076Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Part Creation Flows (Protected Routes) › TC-009: Create Part with Required Fields Only" classname="part_creation.spec.ts">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="parts\cross-functional.spec.ts" timestamp="2026-04-14T17:13:59.076Z" hostname="chromium" tests="3" failures="1" skipped="0" time="6.434" errors="2">
+<testcase name="TC-090 | Full flow: Create part → Parameters → Stock → Category view" classname="parts\cross-functional.spec.ts" time="1.21">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-cross-functional-TC--b22da-ers-→-Stock-→-Category-view-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--b22da-ers-→-Stock-→-Category-view-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--b22da-ers-→-Stock-→-Category-view-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--b22da-ers-→-Stock-→-Category-view-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="Page location mismatch at http://localhost/web:" type="Error">
+<![CDATA[  [chromium] › parts\cross-functional.spec.ts:35:5 › TC-090 | Full flow: Create part → Parameters → Stock → Category view 
+
+    Error: Page location mismatch at http://localhost/web:
+      type: expected "part-create", got "unknown"
+      Current location: Unknown page
+
+       at helpers\page-location.ts:203
+
+      201 |     if (errors.length > 0) {
+      202 |       const prefix = message ? `${message}\n` : '';
+    > 203 |       throw new Error(
+          |             ^
+      204 |         `${prefix}Page location mismatch at ${loc.url}:\n${errors.join('\n')}\n` +
+      205 |         `  Current location: ${loc.breadcrumb}`,
+      206 |       );
+        at PageLocationDetector.assertAt (C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\helpers\page-location.ts:203:13)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\cross-functional.spec.ts:46:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-cross-functional-TC--b22da-ers-→-Stock-→-Category-view-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-cross-functional-TC--b22da-ers-→-Stock-→-Category-view-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-cross-functional-TC--b22da-ers-→-Stock-→-Category-view-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-cross-functional-TC--b22da-ers-→-Stock-→-Category-view-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-091 | Template part shows variants on Variants tab" classname="parts\cross-functional.spec.ts" time="2.863">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-cross-functional-TC--01b9d-ws-variants-on-Variants-tab-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--01b9d-ws-variants-on-Variants-tab-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--01b9d-ws-variants-on-Variants-tab-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--01b9d-ws-variants-on-Variants-tab-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 6 returned 400
+Delete part 5 returned 400
+]]>
+</system-err>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › parts\cross-functional.spec.ts:109:5 › TC-091 | Template part shows variants on Variants tab 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      128 |   const loc = await PageLocation.detect(page);
+      129 |
+    > 130 |   expect(loc.type).toBe('part-detail');
+          |                    ^
+      131 |   expect(loc.id).toBe(templateId);
+      132 |
+      133 |   // Variant should appear on the page
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\cross-functional.spec.ts:130:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-cross-functional-TC--01b9d-ws-variants-on-Variants-tab-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-cross-functional-TC--01b9d-ws-variants-on-Variants-tab-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-cross-functional-TC--01b9d-ws-variants-on-Variants-tab-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-cross-functional-TC--01b9d-ws-variants-on-Variants-tab-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-092 | Browser back/forward preserves page location" classname="parts\cross-functional.spec.ts" time="2.361">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-cross-functional-TC--0f2d7-ard-preserves-page-location-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--0f2d7-ard-preserves-page-location-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--0f2d7-ard-preserves-page-location-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-cross-functional-TC--0f2d7-ard-preserves-page-location-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 7 returned 400
+]]>
+</system-err>
+<error message="Page location mismatch at http://localhost/web:" type="Error">
+<![CDATA[  [chromium] › parts\cross-functional.spec.ts:143:5 › TC-092 | Browser back/forward preserves page location 
+
+    Error: Page location mismatch at http://localhost/web:
+      type: expected "parts-list", got "unknown"
+      Current location: Unknown page
+
+       at helpers\page-location.ts:203
+
+      201 |     if (errors.length > 0) {
+      202 |       const prefix = message ? `${message}\n` : '';
+    > 203 |       throw new Error(
+          |             ^
+      204 |         `${prefix}Page location mismatch at ${loc.url}:\n${errors.join('\n')}\n` +
+      205 |         `  Current location: ${loc.breadcrumb}`,
+      206 |       );
+        at PageLocationDetector.assertAt (C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\helpers\page-location.ts:203:13)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\cross-functional.spec.ts:149:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-cross-functional-TC--0f2d7-ard-preserves-page-location-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-cross-functional-TC--0f2d7-ard-preserves-page-location-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-cross-functional-TC--0f2d7-ard-preserves-page-location-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-cross-functional-TC--0f2d7-ard-preserves-page-location-chromium\error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="parts\part-categories.spec.ts" timestamp="2026-04-14T17:13:59.076Z" hostname="chromium" tests="9" failures="6" skipped="0" time="36.409" errors="1">
+<testcase name="TC-040 | Part category list page loads" classname="parts\part-categories.spec.ts" time="2.692">
+<system-out>
+<![CDATA[Current URL: http://localhost/web
+Detected location: {
+  type: [32m'unknown'[39m,
+  id: [90mundefined[39m,
+  tab: [90mundefined[39m,
+  url: [32m'http://localhost/web'[39m,
+  breadcrumb: [32m'Unknown page'[39m,
+  pathname: [32m'/web'[39m,
+  searchParams: URLSearchParams {}
+}
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-040-Part-category-list-page-loads-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-040-Part-category-list-page-loads-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-040-Part-category-list-page-loads-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-040-Part-category-list-page-loads-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="Expected category list, at: Unknown page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-categories.spec.ts:39:5 › TC-040 | Part category list page loads ─────────
+
+    Error: Expected category list, at: Unknown page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      43 |   console.log('Detected location:', loc);
+      44 |   expect(['part-category-list', 'parts-list'].includes(loc.type),
+    > 45 |     `Expected category list, at: ${loc.breadcrumb}`).toBe(true);
+         |                                                      ^
+      46 | });
+      47 |
+      48 | // ── TC-041: Category detail page ──────────────────────────────────────────
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-categories.spec.ts:45:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-040-Part-category-list-page-loads-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-040-Part-category-list-page-loads-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-categories-TC-040-Part-category-list-page-loads-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-categories-TC-040-Part-category-list-page-loads-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-041 | Root category detail page loads correctly" classname="parts\part-categories.spec.ts" time="2.156">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-fae54-detail-page-loads-correctly-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-fae54-detail-page-loads-correctly-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-fae54-detail-page-loads-correctly-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-fae54-detail-page-loads-correctly-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-categories.spec.ts:49:5 › TC-041 | Root category detail page loads correctly 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-category"
+    Received: "unknown"
+
+      50 |   await page.goto(`/part/category/${rootCatId}/`);
+      51 |   const loc = await PageLocation.detect(page);
+    > 52 |   expect(loc.type).toBe('part-category');
+         |                    ^
+      53 |   expect(loc.id).toBe(rootCatId);
+      54 | });
+      55 |
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-categories.spec.ts:52:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-fae54-detail-page-loads-correctly-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-fae54-detail-page-loads-correctly-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-fae54-detail-page-loads-correctly-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-fae54-detail-page-loads-correctly-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-042 | PageLocation breadcrumb shows category info" classname="parts\part-categories.spec.ts" time="1.27">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-44997-adcrumb-shows-category-info-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-44997-adcrumb-shows-category-info-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-44997-adcrumb-shows-category-info-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-44997-adcrumb-shows-category-info-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="Page location mismatch at http://localhost/web:" type="Error">
+<![CDATA[  [chromium] › parts\part-categories.spec.ts:57:5 › TC-042 | PageLocation breadcrumb shows category info 
+
+    Error: Page location mismatch at http://localhost/web:
+      type: expected "part-category", got "unknown"
+      id: expected 31, got undefined
+      Current location: Unknown page
+
+       at helpers\page-location.ts:203
+
+      201 |     if (errors.length > 0) {
+      202 |       const prefix = message ? `${message}\n` : '';
+    > 203 |       throw new Error(
+          |             ^
+      204 |         `${prefix}Page location mismatch at ${loc.url}:\n${errors.join('\n')}\n` +
+      205 |         `  Current location: ${loc.breadcrumb}`,
+      206 |       );
+        at PageLocationDetector.assertAt (C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\helpers\page-location.ts:203:13)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-categories.spec.ts:59:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-44997-adcrumb-shows-category-info-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-44997-adcrumb-shows-category-info-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-44997-adcrumb-shows-category-info-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-44997-adcrumb-shows-category-info-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-043 | Category hierarchy (parent → child) is visible on page" classname="parts\part-categories.spec.ts" time="10.532">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-e1a93--→-child-is-visible-on-page-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-e1a93--→-child-is-visible-on-page-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-e1a93--→-child-is-visible-on-page-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-e1a93--→-child-is-visible-on-page-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › parts\part-categories.spec.ts:64:5 › TC-043 | Category hierarchy (parent → child) is visible on page 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.breadcrumb, .category-tree, [data-parent], nav[aria-label="breadcrumb"]').first()
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 8000ms
+      - waiting for locator('.breadcrumb, .category-tree, [data-parent], nav[aria-label="breadcrumb"]').first()
+
+
+      69 |     '.breadcrumb, .category-tree, [data-parent], nav[aria-label="breadcrumb"]'
+      70 |   );
+    > 71 |   await expect(breadcrumb.first()).toBeVisible({ timeout: 8_000 });
+         |                                    ^
+      72 | });
+      73 |
+      74 | // ── TC-044: Sub-categories listed ────────────────────────────────────────
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-categories.spec.ts:71:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-e1a93--→-child-is-visible-on-page-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-e1a93--→-child-is-visible-on-page-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-e1a93--→-child-is-visible-on-page-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-e1a93--→-child-is-visible-on-page-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-044 | Sub-categories appear on parent category page" classname="parts\part-categories.spec.ts" time="1.913">
+</testcase>
+<testcase name="TC-045 | Parts list can be filtered by category" classname="parts\part-categories.spec.ts" time="5.835">
+<system-err>
+<![CDATA[Delete part 8 returned 400
+]]>
+</system-err>
+</testcase>
+<testcase name="TC-046 | Category detail shows part count or parts table" classname="parts\part-categories.spec.ts" time="9.159">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-576d6-s-part-count-or-parts-table-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-576d6-s-part-count-or-parts-table-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-576d6-s-part-count-or-parts-table-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › parts\part-categories.spec.ts:102:5 › TC-046 | Category detail shows part count or parts table 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.inventree-table, .table, [data-parts-count], .part-count').first()
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 8000ms
+      - waiting for locator('.inventree-table, .table, [data-parts-count], .part-count').first()
+
+
+      105 |     '.inventree-table, .table, [data-parts-count], .part-count'
+      106 |   );
+    > 107 |   await expect(tableOrCount.first()).toBeVisible({ timeout: 8_000 });
+          |                                      ^
+      108 | });
+      109 |
+      110 | // ── TC-047: Parametric table in category ─────────────────────────────────
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-categories.spec.ts:107:38
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-576d6-s-part-count-or-parts-table-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-576d6-s-part-count-or-parts-table-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-576d6-s-part-count-or-parts-table-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-047 | Parametric table link/tab exists on category page" classname="parts\part-categories.spec.ts" time="1.535">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-f1b1b-tab-exists-on-category-page-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-f1b1b-tab-exists-on-category-page-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-f1b1b-tab-exists-on-category-page-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-f1b1b-tab-exists-on-category-page-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-categories.spec.ts:111:5 › TC-047 | Parametric table link/tab exists on category page 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-category"
+    Received: "unknown"
+
+      118 |   // This is optional in some InvenTree versions — just check page loaded
+      119 |   const loc = await PageLocation.detect(page);
+    > 120 |   expect(loc.type).toBe('part-category');
+          |                    ^
+      121 | });
+      122 |
+      123 | // ── TC-048: Create sub-category from UI ──────────────────────────────────
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-categories.spec.ts:120:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-f1b1b-tab-exists-on-category-page-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-f1b1b-tab-exists-on-category-page-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-f1b1b-tab-exists-on-category-page-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-f1b1b-tab-exists-on-category-page-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-048 | Add sub-category button exists on category page" classname="parts\part-categories.spec.ts" time="1.317">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-88fa0-ton-exists-on-category-page-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-88fa0-ton-exists-on-category-page-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-88fa0-ton-exists-on-category-page-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-categories-TC-0-88fa0-ton-exists-on-category-page-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="Add sub-category button should exist" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-categories.spec.ts:124:5 › TC-048 | Add sub-category button exists on category page 
+
+    Error: Add sub-category button should exist
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      131 |   // Button should be present (may be in toolbar)
+      132 |   const isVisible = await addBtn.first().isVisible({ timeout: 3_000 }).catch(() => false);
+    > 133 |   expect(isVisible, 'Add sub-category button should exist').toBe(true);
+          |                                                             ^
+      134 | });
+      135 |
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-categories.spec.ts:133:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-88fa0-ton-exists-on-category-page-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-categories-TC-0-88fa0-ton-exists-on-category-page-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-88fa0-ton-exists-on-category-page-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-categories-TC-0-88fa0-ton-exists-on-category-page-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="parts\part-creation.spec.ts" timestamp="2026-04-14T17:13:59.076Z" hostname="chromium" tests="10" failures="2" skipped="0" time="124.22" errors="8">
+<testcase name="TC-001 | Part list page loads correctly" classname="parts\part-creation.spec.ts" time="1.107">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-001-Part-list-page-loads-correctly-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-001-Part-list-page-loads-correctly-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-001-Part-list-page-loads-correctly-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-001-Part-list-page-loads-correctly-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="Expected parts-list, at: Unknown page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:32:5 › TC-001 | Part list page loads correctly ──────────
+
+    Error: Expected parts-list, at: Unknown page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "parts-list"
+    Received: "unknown"
+
+      33 |   await page.goto('/part/');
+      34 |   const loc = await PageLocation.detect(page);
+    > 35 |   expect(loc.type, `Expected parts-list, at: ${loc.breadcrumb}`).toBe('parts-list');
+         |                                                                  ^
+      36 |   await expect(page.locator('h3, h4, .page-title').first()).toBeVisible();
+      37 | });
+      38 |
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:35:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-001-Part-list-page-loads-correctly-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-001-Part-list-page-loads-correctly-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-001-Part-list-page-loads-correctly-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-001-Part-list-page-loads-correctly-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-002 | Create part button navigates to creation form" classname="parts\part-creation.spec.ts" time="18.1">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-002-be03d--navigates-to-creation-form-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-002-be03d--navigates-to-creation-form-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-002-be03d--navigates-to-creation-form-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-002-be03d--navigates-to-creation-form-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="page.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:40:5 › TC-002 | Create part button navigates to creation form 
+
+    TimeoutError: page.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('[href*="create"], button:has-text("New Part"), button:has-text("Create Part")')
+
+
+      40 | test('TC-002 | Create part button navigates to creation form', async ({ page }) => {
+      41 |   await page.goto('/part/');
+    > 42 |   await page.click('[href*="create"], button:has-text("New Part"), button:has-text("Create Part")');
+         |              ^
+      43 |
+      44 |   const loc = await PageLocation.waitForLocation(page, { type: 'part-create' }, 8_000)
+      45 |     .catch(() => PageLocation.detect(page));
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:42:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-002-be03d--navigates-to-creation-form-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-002-be03d--navigates-to-creation-form-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-002-be03d--navigates-to-creation-form-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-002-be03d--navigates-to-creation-form-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-003 | Create a part with only the required name field" classname="parts\part-creation.spec.ts" time="0.983">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-003-efa51-nly-the-required-name-field-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-003-efa51-nly-the-required-name-field-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-003-efa51-nly-the-required-name-field-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-003-efa51-nly-the-required-name-field-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="Page location mismatch at http://localhost/web:" type="Error">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:54:5 › TC-003 | Create a part with only the required name field 
+
+    Error: Page location mismatch at http://localhost/web:
+      type: expected "part-create", got "unknown"
+      Current location: Unknown page
+
+       at helpers\page-location.ts:203
+
+      201 |     if (errors.length > 0) {
+      202 |       const prefix = message ? `${message}\n` : '';
+    > 203 |       throw new Error(
+          |             ^
+      204 |         `${prefix}Page location mismatch at ${loc.url}:\n${errors.join('\n')}\n` +
+      205 |         `  Current location: ${loc.breadcrumb}`,
+      206 |       );
+        at PageLocationDetector.assertAt (C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\helpers\page-location.ts:203:13)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:56:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-003-efa51-nly-the-required-name-field-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-003-efa51-nly-the-required-name-field-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-003-efa51-nly-the-required-name-field-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-003-efa51-nly-the-required-name-field-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-004 | Create a part with name, IPN, description, and category" classname="parts\part-creation.spec.ts" time="18.603">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-004-2e79a-PN-description-and-category-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-004-2e79a-PN-description-and-category-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-004-2e79a-PN-description-and-category-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-004-2e79a-PN-description-and-category-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="page.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:69:5 › TC-004 | Create a part with name, IPN, description, and category 
+
+    TimeoutError: page.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="name"], #id_name')
+
+
+      71 |
+      72 |   const partName = `Full_Part_${Date.now()}`;
+    > 73 |   await page.fill('input[name="name"], #id_name', partName);
+         |              ^
+      74 |
+      75 |   const ipnField = page.locator('input[name="IPN"], #id_IPN');
+      76 |   if (await ipnField.isVisible()) {
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:73:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-004-2e79a-PN-description-and-category-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-004-2e79a-PN-description-and-category-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-004-2e79a-PN-description-and-category-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-004-2e79a-PN-description-and-category-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-005 | Create part with all boolean attributes toggled" classname="parts\part-creation.spec.ts" time="17.688">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-005-f785d--boolean-attributes-toggled-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-005-f785d--boolean-attributes-toggled-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-005-f785d--boolean-attributes-toggled-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-005-f785d--boolean-attributes-toggled-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="page.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:94:5 › TC-005 | Create part with all boolean attributes toggled 
+
+    TimeoutError: page.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="name"], #id_name')
+
+
+       95 |   await page.goto('/part/create/');
+       96 |
+    >  97 |   await page.fill(Locators.partCreate.nameInput, `Bool_Part_${Date.now()}`);
+          |              ^
+       98 |
+       99 |   // Use centralized locators (generated by DOM capture agent)
+      100 |   for (const [field, selector] of Object.entries(BOOL_FIELD_SELECTORS)) {
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:97:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-005-f785d--boolean-attributes-toggled-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-005-f785d--boolean-attributes-toggled-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-005-f785d--boolean-attributes-toggled-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-005-f785d--boolean-attributes-toggled-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-006 | Duplicate IPN is rejected with validation error" classname="parts\part-creation.spec.ts" time="18.55">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-006-06e99-ected-with-validation-error-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-006-06e99-ected-with-validation-error-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-006-06e99-ected-with-validation-error-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-006-06e99-ected-with-validation-error-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 9 returned 400
+]]>
+</system-err>
+<error message="page.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:113:5 › TC-006 | Duplicate IPN is rejected with validation error 
+
+    TimeoutError: page.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="name"], #id_name')
+
+
+      120 |   // Try to create second part with same IPN via UI
+      121 |   await page.goto('/part/create/');
+    > 122 |   await page.fill('input[name="name"], #id_name', `Dup_B_${Date.now()}`);
+          |              ^
+      123 |   const ipnField = page.locator('input[name="IPN"], #id_IPN');
+      124 |   if (await ipnField.isVisible()) {
+      125 |     await ipnField.fill(sharedIPN);
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:122:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-006-06e99-ected-with-validation-error-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-006-06e99-ected-with-validation-error-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-006-06e99-ected-with-validation-error-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-006-06e99-ected-with-validation-error-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-007 | Part name is required — empty name shows validation error" classname="parts\part-creation.spec.ts" time="17.616">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-007-c0371-name-shows-validation-error-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-007-c0371-name-shows-validation-error-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-007-c0371-name-shows-validation-error-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-007-c0371-name-shows-validation-error-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="page.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:137:5 › TC-007 | Part name is required — empty name shows validation error 
+
+    TimeoutError: page.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('button[type="submit"]:has-text("Save"), button[type="submit"]:has-text("Create")')
+
+
+      139 |
+      140 |   // Leave name blank, submit
+    > 141 |   await page.click('button[type="submit"]:has-text("Save"), button[type="submit"]:has-text("Create")');
+          |              ^
+      142 |
+      143 |   // HTML5 validation or server-side error
+      144 |   const nameInput = page.locator('input[name="name"], #id_name');
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:141:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-007-c0371-name-shows-validation-error-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-007-c0371-name-shows-validation-error-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-007-c0371-name-shows-validation-error-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-007-c0371-name-shows-validation-error-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-008 | Import parts page is accessible" classname="parts\part-creation.spec.ts" time="0.918">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-008-Import-parts-page-is-accessible-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-008-Import-parts-page-is-accessible-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-008-Import-parts-page-is-accessible-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-008-Import-parts-page-is-accessible-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="Expected import page, got: Unknown page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:155:5 › TC-008 | Import parts page is accessible ────────
+
+    Error: Expected import page, got: Unknown page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      161 |     await page.locator('input[type="file"], .import-form').isVisible().catch(() => false);
+      162 |
+    > 163 |   expect(isImportPage, `Expected import page, got: ${loc.breadcrumb}`).toBe(true);
+          |                                                                        ^
+      164 | });
+      165 |
+      166 | // ── TC-009: Create Virtual Part ────────────────────────────────────────────
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:163:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-008-Import-parts-page-is-accessible-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-008-Import-parts-page-is-accessible-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-008-Import-parts-page-is-accessible-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-008-Import-parts-page-is-accessible-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-009 | Create a virtual part (no physical stock)" classname="parts\part-creation.spec.ts" time="12.643">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-009-56133-ual-part-no-physical-stock--chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-009-56133-ual-part-no-physical-stock--chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-009-56133-ual-part-no-physical-stock--chromium\error-context.md]]
+]]>
+</system-out>
+<error message="page.fill: Target page, context or browser has been closed" type="Error">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:167:5 › TC-009 | Create a virtual part (no physical stock) 
+
+    Error: page.fill: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('input[name="name"], #id_name')
+
+
+      167 | test('TC-009 | Create a virtual part (no physical stock)', async ({ page }) => {
+      168 |   await page.goto('/part/create/');
+    > 169 |   await page.fill('input[name="name"], #id_name', `Virtual_${Date.now()}`);
+          |              ^
+      170 |   const virtualCb = page.locator('input[name="virtual"], #id_virtual');
+      171 |   if (await virtualCb.isVisible()) await virtualCb.check();
+      172 |   await page.click('button[type="submit"]:has-text("Save"), button[type="submit"]:has-text("Create")');
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:169:14
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-009-56133-ual-part-no-physical-stock--chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-009-56133-ual-part-no-physical-stock--chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-009-56133-ual-part-no-physical-stock--chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-010 | Create a template part" classname="parts\part-creation.spec.ts" time="18.012">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-creation-TC-010-Create-a-template-part-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-010-Create-a-template-part-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-010-Create-a-template-part-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-creation-TC-010-Create-a-template-part-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="page.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  [chromium] › parts\part-creation.spec.ts:180:5 › TC-010 | Create a template part ─────────────────
+
+    TimeoutError: page.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('input[name="name"], #id_name')
+
+
+      180 | test('TC-010 | Create a template part', async ({ page }) => {
+      181 |   await page.goto('/part/create/');
+    > 182 |   await page.fill('input[name="name"], #id_name', `Template_${Date.now()}`);
+          |              ^
+      183 |   const templateCb = page.locator('input[name="is_template"], #id_is_template');
+      184 |   if (await templateCb.isVisible()) await templateCb.check();
+      185 |   await page.click('button[type="submit"]:has-text("Save"), button[type="submit"]:has-text("Create")');
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-creation.spec.ts:182:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-010-Create-a-template-part-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-creation-TC-010-Create-a-template-part-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-creation-TC-010-Create-a-template-part-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-creation-TC-010-Create-a-template-part-chromium\error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="parts\part-detail.spec.ts" timestamp="2026-04-14T17:13:59.076Z" hostname="chromium" tests="15" failures="13" skipped="0" time="62.511" errors="1">
+<testcase name="TC-020 | Part detail overview page loads" classname="parts\part-detail.spec.ts" time="1.04">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-020-Part-detail-overview-page-loads-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-020-Part-detail-overview-page-loads-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-020-Part-detail-overview-page-loads-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-020-Part-detail-overview-page-loads-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 11 returned 400
+]]>
+</system-err>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:51:5 › TC-020 | Part detail overview page loads ───────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      53 |
+      54 |   const loc = await PageLocation.detect(page);
+    > 55 |   expect(loc.type).toBe('part-detail');
+         |                    ^
+      56 |   expect(loc.id).toBe(testPartId);
+      57 |
+      58 |   // Part name should be visible somewhere on the page
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:55:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-020-Part-detail-overview-page-loads-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-020-Part-detail-overview-page-loads-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-020-Part-detail-overview-page-loads-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-020-Part-detail-overview-page-loads-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-021 | PageLocation correctly identifies part detail page and id" classname="parts\part-detail.spec.ts" time="0.992">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-021-P-70a66-ies-part-detail-page-and-id-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-021-P-70a66-ies-part-detail-page-and-id-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-021-P-70a66-ies-part-detail-page-and-id-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-021-P-70a66-ies-part-detail-page-and-id-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 12 returned 400
+]]>
+</system-err>
+<error message="Page location mismatch at http://localhost/web:" type="Error">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:63:5 › TC-021 | PageLocation correctly identifies part detail page and id 
+
+    Error: Page location mismatch at http://localhost/web:
+      type: expected "part-detail", got "unknown"
+      id: expected 12, got undefined
+      Current location: Unknown page
+
+       at helpers\page-location.ts:203
+
+      201 |     if (errors.length > 0) {
+      202 |       const prefix = message ? `${message}\n` : '';
+    > 203 |       throw new Error(
+          |             ^
+      204 |         `${prefix}Page location mismatch at ${loc.url}:\n${errors.join('\n')}\n` +
+      205 |         `  Current location: ${loc.breadcrumb}`,
+      206 |       );
+        at PageLocationDetector.assertAt (C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\helpers\page-location.ts:203:13)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:65:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-021-P-70a66-ies-part-detail-page-and-id-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-021-P-70a66-ies-part-detail-page-and-id-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-021-P-70a66-ies-part-detail-page-and-id-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-021-P-70a66-ies-part-detail-page-and-id-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-022 | Stock tab is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.609">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-022-S-f12b5-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-022-S-f12b5-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-022-S-f12b5-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-022-S-f12b5-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 13 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-022 | Stock tab is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-022-S-f12b5-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-022-S-f12b5-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-022-S-f12b5-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-022-S-f12b5-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-023 | BOM tab is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.539">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-023-B-451c9-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-023-B-451c9-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-023-B-451c9-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-023-B-451c9-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 14 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-023 | BOM tab is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-023-B-451c9-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-023-B-451c9-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-023-B-451c9-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-023-B-451c9-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-024 | Allocated tab is navigable and renders content area" classname="parts\part-detail.spec.ts" time="5.186">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-024-A-52594-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-024-A-52594-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-024-A-52594-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-024-A-52594-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 15 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-024 | Allocated tab is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-024-A-52594-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-024-A-52594-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-024-A-52594-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-024-A-52594-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-025 | Build Orders is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.503">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-025-B-a1427-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-025-B-a1427-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-025-B-a1427-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-025-B-a1427-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 16 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-025 | Build Orders is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-025-B-a1427-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-025-B-a1427-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-025-B-a1427-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-025-B-a1427-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-026 | Parameters tab is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.271">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-026-P-6fb54-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-026-P-6fb54-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-026-P-6fb54-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-026-P-6fb54-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 17 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-026 | Parameters tab is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-026-P-6fb54-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-026-P-6fb54-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-026-P-6fb54-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-026-P-6fb54-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-027 | Variants tab is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.212">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-027-V-99a56-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-027-V-99a56-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-027-V-99a56-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-027-V-99a56-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 18 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-027 | Variants tab is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-027-V-99a56-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-027-V-99a56-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-027-V-99a56-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-027-V-99a56-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-028 | Revisions tab is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.297">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-028-R-22d37-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-028-R-22d37-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-028-R-22d37-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-028-R-22d37-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 19 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-028 | Revisions tab is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-028-R-22d37-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-028-R-22d37-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-028-R-22d37-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-028-R-22d37-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-029 | Attachments tab is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.33">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-029-A-6fd74-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-029-A-6fd74-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-029-A-6fd74-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-029-A-6fd74-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 20 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-029 | Attachments tab is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-029-A-6fd74-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-029-A-6fd74-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-029-A-6fd74-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-029-A-6fd74-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-030 | Related Parts is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.491">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-030-R-47f4d-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-030-R-47f4d-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-030-R-47f4d-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-030-R-47f4d-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 21 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-030 | Related Parts is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-030-R-47f4d-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-030-R-47f4d-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-030-R-47f4d-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-030-R-47f4d-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-031 | Test Templates is navigable and renders content area" classname="parts\part-detail.spec.ts" time="4.379">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-031-T-83fef-le-and-renders-content-area-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-031-T-83fef-le-and-renders-content-area-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-031-T-83fef-le-and-renders-content-area-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-031-T-83fef-le-and-renders-content-area-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 22 returned 400
+]]>
+</system-err>
+<failure message="Should be on part-detail page" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:85:7 › TC-031 | Test Templates is navigable and renders content area 
+
+    Error: Should be on part-detail page
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      87 |
+      88 |     const loc = await PageLocation.detect(page);
+    > 89 |     expect(loc.type, `Should be on part-detail page`).toBe('part-detail');
+         |                                                       ^
+      90 |     expect(loc.id, `Should have correct part id`).toBe(testPartId);
+      91 |
+      92 |     // Tab content area should exist (table, panel, or message)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:89:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-031-T-83fef-le-and-renders-content-area-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-031-T-83fef-le-and-renders-content-area-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-031-T-83fef-le-and-renders-content-area-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-031-T-83fef-le-and-renders-content-area-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-032 | Clicking nav tabs updates the page location" classname="parts\part-detail.spec.ts" time="1.023">
+</testcase>
+<testcase name="TC-033 | Part edit button is accessible from detail view" classname="parts\part-detail.spec.ts" time="6.995">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-033-P-a7ffe-accessible-from-detail-view-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-033-P-a7ffe-accessible-from-detail-view-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-033-P-a7ffe-accessible-from-detail-view-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-033-P-a7ffe-accessible-from-detail-view-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 23 returned 400
+]]>
+</system-err>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:123:5 › TC-033 | Part edit button is accessible from detail view 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('a[href*="edit"], button:has-text("Edit"), .fa-edit').first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('a[href*="edit"], button:has-text("Edit"), .fa-edit').first()
+
+
+      128 |   ).first();
+      129 |
+    > 130 |   await expect(editBtn).toBeVisible({ timeout: 5_000 });
+          |                         ^
+      131 | });
+      132 |
+      133 | // ── TC-034: Inactive part displays visual indicator ───────────────────────
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:130:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-033-P-a7ffe-accessible-from-detail-view-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-033-P-a7ffe-accessible-from-detail-view-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-033-P-a7ffe-accessible-from-detail-view-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-033-P-a7ffe-accessible-from-detail-view-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-034 | Inactive part shows inactive badge/label" classname="parts\part-detail.spec.ts" time="7.644">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-detail-TC-034-I-132eb--shows-inactive-badge-label-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-034-I-132eb--shows-inactive-badge-label-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-034-I-132eb--shows-inactive-badge-label-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-detail-TC-034-I-132eb--shows-inactive-badge-label-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 24 returned 400
+]]>
+</system-err>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › parts\part-detail.spec.ts:134:5 › TC-034 | Inactive part shows inactive badge/label ─
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.label-danger:has-text("Inactive"), .badge:has-text("Inactive"), [class*="inactive"], .text-danger:has-text("Inactive")').first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('.label-danger:has-text("Inactive"), .badge:has-text("Inactive"), [class*="inactive"], .text-danger:has-text("Inactive")').first()
+
+
+      147 |   );
+      148 |
+    > 149 |   await expect(inactiveBadge.first()).toBeVisible({ timeout: 5_000 });
+          |                                       ^
+      150 |   await api.deletePart(inactivePart.pk as number);
+      151 | });
+      152 |
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-detail.spec.ts:149:39
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-034-I-132eb--shows-inactive-badge-label-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-detail-TC-034-I-132eb--shows-inactive-badge-label-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-detail-TC-034-I-132eb--shows-inactive-badge-label-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-detail-TC-034-I-132eb--shows-inactive-badge-label-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="parts\part-revisions.spec.ts" timestamp="2026-04-14T17:13:59.076Z" hostname="chromium" tests="6" failures="3" skipped="0" time="18.342" errors="2">
+<testcase name="TC-060 | Revisions tab is visible on a template part" classname="parts\part-revisions.spec.ts" time="1.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-30d98--visible-on-a-template-part-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-30d98--visible-on-a-template-part-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-30d98--visible-on-a-template-part-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-30d98--visible-on-a-template-part-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 27 returned 400
+Delete part 26 returned 400
+]]>
+</system-err>
+<error message="Page location mismatch at http://localhost/web:" type="Error">
+<![CDATA[  [chromium] › parts\part-revisions.spec.ts:45:5 › TC-060 | Revisions tab is visible on a template part 
+
+    Error: Page location mismatch at http://localhost/web:
+      type: expected "part-detail", got "unknown"
+      id: expected 26, got undefined
+      Current location: Unknown page
+
+       at helpers\page-location.ts:203
+
+      201 |     if (errors.length > 0) {
+      202 |       const prefix = message ? `${message}\n` : '';
+    > 203 |       throw new Error(
+          |             ^
+      204 |         `${prefix}Page location mismatch at ${loc.url}:\n${errors.join('\n')}\n` +
+      205 |         `  Current location: ${loc.breadcrumb}`,
+      206 |       );
+        at PageLocationDetector.assertAt (C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\helpers\page-location.ts:203:13)
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-revisions.spec.ts:47:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-06-30d98--visible-on-a-template-part-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-06-30d98--visible-on-a-template-part-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-revisions-TC-06-30d98--visible-on-a-template-part-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-revisions-TC-06-30d98--visible-on-a-template-part-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-061 | Variants tab shows variant parts" classname="parts\part-revisions.spec.ts" time="0.919">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-revisions-TC-061-Variants-tab-shows-variant-parts-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-061-Variants-tab-shows-variant-parts-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-061-Variants-tab-shows-variant-parts-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-061-Variants-tab-shows-variant-parts-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 29 returned 400
+Delete part 28 returned 400
+]]>
+</system-err>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-revisions.spec.ts:55:5 › TC-061 | Variants tab shows variant parts ───────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      56 |   await page.goto(`/part/${templatePartId}/?display=variants`);
+      57 |   const loc = await PageLocation.detect(page);
+    > 58 |   expect(loc.type).toBe('part-detail');
+         |                    ^
+      59 |
+      60 |   // Page content should reference the variant part id
+      61 |   const content = await page.content();
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-revisions.spec.ts:58:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-061-Variants-tab-shows-variant-parts-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-061-Variants-tab-shows-variant-parts-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-revisions-TC-061-Variants-tab-shows-variant-parts-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-revisions-TC-061-Variants-tab-shows-variant-parts-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-062 | Variant part detail shows template link" classname="parts\part-revisions.spec.ts" time="0.926">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-85ba8--detail-shows-template-link-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-85ba8--detail-shows-template-link-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-85ba8--detail-shows-template-link-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-85ba8--detail-shows-template-link-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 31 returned 400
+Delete part 30 returned 400
+]]>
+</system-err>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-revisions.spec.ts:66:5 › TC-062 | Variant part detail shows template link 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      73 |   // Soft check — template link may be in different locations across versions
+      74 |   const loc = await PageLocation.detect(page);
+    > 75 |   expect(loc.type).toBe('part-detail');
+         |                    ^
+      76 |   expect(loc.id).toBe(variantPartId);
+      77 | });
+      78 |
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-revisions.spec.ts:75:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-06-85ba8--detail-shows-template-link-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-06-85ba8--detail-shows-template-link-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-revisions-TC-06-85ba8--detail-shows-template-link-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-revisions-TC-06-85ba8--detail-shows-template-link-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="TC-063 | Cannot create a variant of a variant (revision-of-revision prevented)" classname="parts\part-revisions.spec.ts" time="0.882">
+</testcase>
+<testcase name="TC-064 | Duplicate revision codes on same template are rejected" classname="parts\part-revisions.spec.ts" time="13.646">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-4623d--same-template-are-rejected-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-4623d--same-template-are-rejected-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-4623d--same-template-are-rejected-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 33 returned 400
+Delete part 32 returned 400
+]]>
+</system-err>
+<error message="page.fill: Target page, context or browser has been closed" type="Error">
+<![CDATA[  [chromium] › parts\part-revisions.spec.ts:105:5 › TC-064 | Duplicate revision codes on same template are rejected 
+
+    Error: page.fill: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('input[name="name"], #id_name')
+
+
+      115 |   // Try to create second with same revision code in UI
+      116 |   await page.goto('/part/create/');
+    > 117 |   await page.fill('input[name="name"], #id_name', `RevCode_B_${Date.now()}`);
+          |              ^
+      118 |
+      119 |   const variantField = page.locator('select[name="variant_of"], input[name="variant_of"]');
+      120 |   if (await variantField.isVisible()) {
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-revisions.spec.ts:117:14
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-06-4623d--same-template-are-rejected-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-revisions-TC-06-4623d--same-template-are-rejected-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-revisions-TC-06-4623d--same-template-are-rejected-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="TC-065 | PageLocation correctly identifies Revisions tab" classname="parts\part-revisions.spec.ts" time="0.96">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-afb2f-ly-identifies-Revisions-tab-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-afb2f-ly-identifies-Revisions-tab-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-afb2f-ly-identifies-Revisions-tab-chromium\error-context.md]]
+
+[[ATTACHMENT|test-results\parts-part-revisions-TC-06-afb2f-ly-identifies-Revisions-tab-chromium\error-context.md]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[Delete part 36 returned 400
+Delete part 35 returned 400
+]]>
+</system-err>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › parts\part-revisions.spec.ts:140:5 › TC-065 | PageLocation correctly identifies Revisions tab 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "part-detail"
+    Received: "unknown"
+
+      141 |   await page.goto(`/part/${templatePartId}/?display=revisions`);
+      142 |   const loc = await PageLocation.detect(page);
+    > 143 |   expect(loc.type).toBe('part-detail');
+          |                    ^
+      144 |   expect(loc.id).toBe(templatePartId);
+      145 |   // Tab should be detected as revisions
+      146 |   expect(loc.tab === 'revisions' || loc.tab === 'unknown',
+        at C:\Users\bajpa\AI\Hackathon\submission\automation\ui\tests\parts\part-revisions.spec.ts:143:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-06-afb2f-ly-identifies-Revisions-tab-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\parts-part-revisions-TC-06-afb2f-ly-identifies-Revisions-tab-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\parts-part-revisions-TC-06-afb2f-ly-identifies-Revisions-tab-chromium\error-context.md
+
+    Error Context: ..\test-results\parts-part-revisions-TC-06-afb2f-ly-identifies-Revisions-tab-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

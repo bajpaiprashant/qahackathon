@@ -1,0 +1,22 @@
+{
+  "name": "inventree-ui-tests",
+  "version": "1.0.0",
+  "description": "Playwright UI automation for InvenTree Parts module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:creation": "playwright test tests/parts/part-creation.spec.ts",
+    "test:detail": "playwright test tests/parts/part-detail.spec.ts",
+    "test:categories": "playwright test tests/parts/part-categories.spec.ts",
+    "test:revisions": "playwright test tests/parts/part-revisions.spec.ts",
+    "test:e2e": "playwright test tests/parts/cross-functional.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "dotenv": "^16.4.0"
+  }
+}

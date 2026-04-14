@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QA Automation App Config",
+  "description": "Describes any web application for the generic QA agent to test",
+  "type": "object",
+  "required": ["app", "target", "requirements"],
+  "properties": {
+    "app": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name":        { "type": "string", "description": "e.g. InvenTree, Shopify Admin, Jira" },
+        "type":        { "type": "string", "enum": ["spa", "mpa", "hybrid"], "description": "SPA=React/Vue, MPA=traditional, hybrid" },
+        "description": { "type": "string" },
+        "framework":   { "type": "string", "description": "e.g. React, Django, Rails" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["base_url"],
+      "properties": {
+        "base_url":  { "type": "string" },
+        "username":  { "type": "string" },
+        "password":  { "type": "string" },
+        "login_url": { "type": "string", "description": "Override if not /login" },
+        "login_selectors": {
+          "type": "object",
+          "properties": {
+            "username": { "type": "string" },
+            "password": { "type": "string" },
+            "submit":   { "type": "string" }
+          }
+        },
+        "post_login_url_pattern": { "type": "string", "description": "URL glob after successful login" }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "required": ["sources"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "description": "Where to get requirements from",
+          "items": {
+            "type": "object",
+            "required": ["type", "value"],
+            "properties": {
+              "type":  { "type": "string", "enum": ["url", "file", "text", "confluence_page", "jira_epic"] },
+              "value": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "api_schema_sources": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "description": "Pages to capture DOM from. If omitted, agent auto-discovers via sitemap/links.",
+      "items": {
+        "type": "object",
+        "required": ["id", "url"],
+        "properties": {
+          "id":           { "type": "string" },
+          "url":          { "type": "string", "description": "Relative URL, use {ID} as placeholder" },
+          "description":  { "type": "string" },
+          "requires_id":  { "type": "boolean", "description": "If true, agent will find a real ID first" },
+          "id_source_url":{ "type": "string", "description": "URL to list page to extract a real ID from" }
+        }
+      }
+    },
+    "url_patterns": {
+      "type": "array",
+      "description": "URL pattern → page type mapping for PageLocationDetector",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "type"],
+        "properties": {
+          "pattern":  { "type": "string", "description": "Regex pattern for pathname" },
+          "type":     { "type": "string" },
+          "id_group": { "type": "integer" },
+          "tab_param":{ "type": "string", "description": "Query param name for tab (e.g. display, tab)" }
+        }
+      }
+    },
+    "test_areas": {
+      "type": "array",
+      "description": "Focus areas for test generation",
+      "items": { "type": "string" }
+    },
+    "jira": {
+      "type": "object",
+      "properties": {
+        "project_key": { "type": "string" },
+        "issue_type":  { "type": "string", "default": "Test" }
+      }
+    },
+    "confluence": {
+      "type": "object",
+      "properties": {
+        "space_key":   { "type": "string" },
+        "page_title":  { "type": "string" },
+        "parent_page": { "type": "string" }
+      }
+    },
+    "output_dir": {
+      "type": "string",
+      "description": "Where to write generated test files (default: ../automation)"
+    }
+  }
+}

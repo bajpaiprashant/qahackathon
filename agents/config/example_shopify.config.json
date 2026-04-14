@@ -1,0 +1,49 @@
+{
+  "_comment": "Example: drop in any web app — just change this config",
+  "app": {
+    "name": "Shopify Admin",
+    "type": "spa",
+    "description": "E-commerce admin panel",
+    "framework": "React"
+  },
+  "target": {
+    "base_url": "https://your-store.myshopify.com/admin",
+    "username": "admin@yourstore.com",
+    "password": "your-password",
+    "login_url": "/login",
+    "post_login_url_pattern": "**/admin/**"
+  },
+  "requirements": {
+    "sources": [
+      { "type": "url",  "value": "https://help.shopify.com/en/manual/products", "label": "Products docs" },
+      { "type": "file", "value": "./requirements/product-spec.md",              "label": "Internal spec" }
+    ],
+    "api_schema_sources": [
+      { "type": "url", "value": "https://shopify.dev/docs/api/admin-rest/2024-01/resources/product", "label": "Products API" }
+    ]
+  },
+  "pages": [
+    { "id": "login",          "url": "/login",            "description": "Login page" },
+    { "id": "products_list",  "url": "/products",         "description": "Product list" },
+    { "id": "product_create", "url": "/products/new",     "description": "Create product form" },
+    { "id": "product_detail", "url": "/products/{ID}",    "description": "Product detail", "requires_id": true, "id_source_url": "/products" },
+    { "id": "collections",    "url": "/collections",      "description": "Collections list" },
+    { "id": "inventory",      "url": "/inventory",        "description": "Inventory view" }
+  ],
+  "url_patterns": [
+    { "pattern": "^/login",              "type": "login" },
+    { "pattern": "^/products/(\\d+)/?",  "type": "product-detail", "id_group": 1 },
+    { "pattern": "^/products/new",       "type": "product-create" },
+    { "pattern": "^/products/?$",        "type": "products-list" },
+    { "pattern": "^/collections",        "type": "collections" }
+  ],
+  "test_areas": [
+    "Product creation — title, description, price, images",
+    "Product variants — size, color, SKU",
+    "Inventory management",
+    "Collections — manual and automated",
+    "Negative scenarios — duplicate SKU, missing required fields"
+  ],
+  "jira": { "project_key": "SHOP" },
+  "confluence": { "space_key": "QA", "page_title": "Shopify Admin QA Test Plan" }
+}

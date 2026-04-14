@@ -1,0 +1,66 @@
+{
+  "app": {
+    "name": "InvenTree",
+    "type": "mpa",
+    "description": "Open-source inventory management system",
+    "framework": "Django"
+  },
+  "target": {
+    "base_url": "http://localhost",
+    "username": "admin",
+    "password": "inventree",
+    "login_url": "/accounts/login/",
+    "post_login_url_pattern": "**/web/**"
+  },
+  "requirements": {
+    "sources": [
+      { "type": "url", "value": "https://docs.inventree.org/en/stable/part/", "label": "Parts overview" },
+      { "type": "url", "value": "https://docs.inventree.org/en/stable/part/part/", "label": "Part detail" },
+      { "type": "url", "value": "https://docs.inventree.org/en/stable/part/parameter/", "label": "Parameters" },
+      { "type": "url", "value": "https://docs.inventree.org/en/stable/part/template/", "label": "Templates" },
+      { "type": "url", "value": "https://docs.inventree.org/en/stable/part/revision/", "label": "Revisions" }
+    ],
+    "api_schema_sources": [
+      { "type": "url", "value": "http://localhost/api/", "label": "API Root" },
+      { "type": "url", "value": "https://docs.inventree.org/en/stable/api/schema/part/", "label": "Parts API Schema" },
+      { "type": "url", "value": "https://docs.inventree.org/en/stable/api/schema/part/category/", "label": "Part Categories API Schema" },
+      { "type": "url", "value": "https://docs.inventree.org/en/stable/api/", "label": "Full API Documentation" }
+    ]
+  },
+  "pages": [
+    { "id": "login",            "url": "/accounts/login/",           "description": "Login form" },
+    { "id": "parts_list",       "url": "/part/",                     "description": "Parts list" },
+    { "id": "part_create",      "url": "/part/create/",              "description": "Create part form" },
+    { "id": "part_detail",      "url": "/part/{ID}/",                "description": "Part detail overview", "requires_id": true, "id_source_url": "/part/" },
+    { "id": "part_parameters",  "url": "/part/{ID}/?display=parameters", "requires_id": true, "id_source_url": "/part/" },
+    { "id": "part_stock",       "url": "/part/{ID}/?display=stock",      "requires_id": true, "id_source_url": "/part/" },
+    { "id": "part_bom",         "url": "/part/{ID}/?display=bom",        "requires_id": true, "id_source_url": "/part/" },
+    { "id": "part_variants",    "url": "/part/{ID}/?display=variants",   "requires_id": true, "id_source_url": "/part/" },
+    { "id": "part_revisions",   "url": "/part/{ID}/?display=revisions",  "requires_id": true, "id_source_url": "/part/" },
+    { "id": "part_attachments", "url": "/part/{ID}/?display=attachments","requires_id": true, "id_source_url": "/part/" },
+    { "id": "part_category",    "url": "/part/category/",            "description": "Category list" },
+    { "id": "part_import",      "url": "/part/import/",              "description": "Import parts" }
+  ],
+  "url_patterns": [
+    { "pattern": "^/accounts/login",          "type": "login" },
+    { "pattern": "^/part/(\\d+)/?",           "type": "part-detail", "id_group": 1, "tab_param": "display" },
+    { "pattern": "^/part/create/?",           "type": "part-create" },
+    { "pattern": "^/part/import/?",           "type": "part-import" },
+    { "pattern": "^/part/category/(\\d+)/?",  "type": "part-category", "id_group": 1 },
+    { "pattern": "^/part/category/?$",        "type": "part-category-list" },
+    { "pattern": "^/part/?$",                 "type": "parts-list" }
+  ],
+  "test_areas": [
+    "Part creation (manual entry and import)",
+    "Part detail view — all tabs",
+    "Part categories — hierarchy, filtering",
+    "Part attributes — Virtual, Template, Assembly, Component, Trackable, Purchaseable, Salable",
+    "Part revisions — constraints, circular refs, unique codes",
+    "Negative and boundary scenarios"
+  ],
+  "jira": { "project_key": "QA", "issue_type": "Test" },
+  "confluence": {
+    "space_key": "QA",
+    "page_title": "InvenTree Parts QA Test Plan"
+  }
+}

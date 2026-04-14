@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAHub Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Config -->
+        <aside class="glass-panel config-panel">
+            <div class="header">
+                <h1>QAHub <span>AI Agent</span></h1>
+                <p>Configure Application Under Test</p>
+            </div>
+            
+            <form id="config-form">
+                <div class="form-group">
+                    <label for="app_name">App Name</label>
+                    <input type="text" id="app_name" name="app_name" placeholder="e.g. Acme Ecommerce" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="base_url">AUT URL</label>
+                    <input type="url" id="base_url" name="base_url" placeholder="https://example.com" required>
+                </div>
+
+                <!-- Env File Upload -->
+                <div class="form-group">
+                    <label for="env_file">Environment Variables (.env)</label>
+                    <div class="file-upload">
+                        <input type="file" id="env_file" name="env_file" accept=".env, text/plain">
+                        <span class="file-custom">Upload .env file</span>
+                    </div>
+                    <small>Optional. Replaces existing configuration.</small>
+                </div>
+
+                <hr>
+
+                <!-- Requirements -->
+                <div class="form-group">
+                    <label for="requirements_text">Requirements Description</label>
+                    <textarea id="requirements_text" name="requirements_text" rows="3" placeholder="Paste user stories or test coverage goals here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="requirements_file">Or Upload Requirements File</label>
+                    <div class="file-upload">
+                        <input type="file" id="requirements_file" name="requirements_file">
+                        <span class="file-custom">Upload Doc/JSON</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary" id="btn-save" disabled>
+                        <span class="loader hidden" id="save-loader"></span> Generate Config
+                    </button>
+                    <p id="save-status" class="status-msg"></p>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top App Bar -->
+            <div class="glass-panel top-bar">
+                <div class="controls">
+                    <div class="mode-toggle" title="Orchestration backend">
+                        <label class="mode-label" for="mode-select">Mode</label>
+                        <select id="mode-select" class="mode-select">
+                            <option value="claude" selected>Claude CLI</option>
+                            <option value="api">Anthropic API</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-run" id="btn-run" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        Run Agents & Tests
+                    </button>
+                    <button class="btn btn-stop" id="btn-stop" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                        Stop Execution
+                    </button>
+                    <span style="display:flex; gap: 12px; margin-left: auto; align-items: center;">
+                        <a href="/api/export/cursor" class="btn" style="text-decoration:none; border:1px solid rgba(99, 102, 241, 0.8); background:rgba(99, 102, 241, 0.25); color:#ffffff; font-weight:600; padding:0.5rem 0.85rem; box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Cursor Config
+                        </a>
+                        <a href="/api/export/claude" class="btn" style="text-decoration:none; border:1px solid rgba(99, 102, 241, 0.8); background:rgba(99, 102, 241, 0.25); color:#ffffff; font-weight:600; padding:0.5rem 0.85rem; box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Claude Config
+                        </a>
+                    </span>
+                </div>
+                <!-- Status tag -->
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="agent-status" class="status-text">Idle</span>
+                </div>
+            </div>
+
+            <!-- Terminal Output -->
+            <div class="glass-panel terminal-container">
+                <div class="terminal-header">
+                    <span>Orchestrator Logs</span>
+                    <button class="btn-icon" id="btn-clear" title="Clear Logs">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                </div>
+                <div class="terminal-output" id="terminal">
+                    <!-- Logs appear here -->
+                    <div class="log-line system">Waiting for configuration to start...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>
